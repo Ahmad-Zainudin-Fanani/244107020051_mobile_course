@@ -1,0 +1,25 @@
+﻿Showing outdated packages.
+[*] indicates versions that are not the latest available.
+
+Package Name                   Current   Upgradable  Resolvable  Latest   
+
+direct dependencies: all up-to-date.
+
+dev_dependencies: all up-to-date.
+
+transitive dependencies:      
+code_assets                    *1.2.1    2.2.0       2.2.0       2.2.0    
+dev_build                      *1.2.2+1  1.2.2+3     1.2.2+3     1.2.2+3  
+material_color_utilities       *0.13.0   *0.13.0     *0.13.0     0.13.1   
+native_toolchain_c             *0.19.2   0.19.6      0.19.6      0.19.6   
+objective_c                    *9.5.0    9.6.4       9.6.4       9.6.4    
+process                        -         5.0.6       5.0.6       5.0.6    
+shared_preferences_foundation  *2.5.7    2.6.2       2.6.2       2.6.2    
+test_api                       *0.7.12   *0.7.12     *0.7.12     0.7.15   
+vector_math                    *2.4.2    2.4.4       2.4.4       2.4.4    
+
+6 upgradable dependencies are locked (in pubspec.lock) to older versions.
+To update these dependencies, use `flutter pub upgrade`.
+all dependencies are up-to-date.
+
+Catatan: exit code 1 dari 'flutter pub outdated' normal karena ada paket transitif yang lebih baru. Seluruh dependensi langsung dan dev_dependencies mutakhir. Paket transitif tertahan oleh constraint SDK/paket dan dicatat sebagai R-08.

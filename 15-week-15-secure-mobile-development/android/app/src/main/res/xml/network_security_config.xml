@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Semua trafik wajib HTTPS dan hanya memercayai certificate authority sistem.
+  Tidak ada pinning untuk generativelanguage.googleapis.com karena domain itu
+  dikelola Google dan rotasi sertifikatnya di luar kendali aplikasi; validasi
+  TLS platform tetap aktif. Lihat docs/security-review.md.
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>

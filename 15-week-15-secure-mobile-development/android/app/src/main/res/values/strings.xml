@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+      Nilai klien Firebase publik untuk aplikasi ini. Isinya sama dengan yang
+      biasanya dihasilkan plugin com.google.gms.google-services dari
+      google-services.json. Nilai ini bukan rahasia server: FirebaseOptions di
+      lib/firebase_options.dart memuat nilai yang sama. Ditulis eksplisit agar
+      build lokal maupun CI tidak membutuhkan google-services.json yang tidak
+      boleh masuk repositori.
+    -->
+    <string name="google_app_id" translatable="false">1:102904564972:android:e53cc9d25cf46f064fa9c9</string>
+    <string name="gcm_defaultSenderId" translatable="false">102904564972</string>
+    <string name="google_api_key" translatable="false">AIzaSyA2zyzv2YOzbTVzRnxSWiEbBpJWj4ukYxw</string>
+    <string name="project_id" translatable="false">catatan-saya-ad30a</string>
+    <string name="google_storage_bucket" translatable="false">catatan-saya-ad30a.firebasestorage.app</string>
+</resources>

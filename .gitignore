@@ -19,10 +19,15 @@
 **/google-services.json
 **/GoogleService-Info.plist
 
+# Kredensial signing rilis tidak pernah masuk repo.
+**/key.properties
+**/*.jks
+**/*.keystore
+
 # Scaffolding platform tidak disimpan; buat ulang dengan `flutter create .`.
 0[1-9]-*/android/
 1[0-3]-*/android/
-1[5-9]-*/android/
+1[6-9]-*/android/
 **/ios/
 **/linux/
 **/macos/
@@ -35,3 +40,4 @@
 **/GeneratedPluginRegistrant.*
 !13-week-13-ci-cd-automation/.metadata
 !14-week-14-deployment-monitoring/.metadata
+!15-week-15-secure-mobile-development/.metadata

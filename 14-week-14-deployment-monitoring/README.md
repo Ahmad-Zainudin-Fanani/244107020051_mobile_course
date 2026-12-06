@@ -20,7 +20,7 @@
 
 - Aplikasi catatan Minggu 13 tetap dapat dijalankan dan diuji sebagai satu aplikasi utuh.
 - Kandidat rilis dinaikkan menjadi `1.3.0` dengan build `14` pada `pubspec.yaml`.
-- Pembungkus `Telemetry` menginisialisasi Firebase Analytics dan Crashlytics menggunakan konfigurasi Android publik; status UI hanya menyatakan SDK siap, bukan bukti dashboard menerima data.
+- Pembungkus `Telemetry` menginisialisasi Firebase Analytics dan Crashlytics menggunakan konfigurasi Android publik; event Analytics `beta_feedback_sent` terverifikasi diterima di dashboard Realtime, sedangkan laporan Crashlytics belum diverifikasi.
 - Halaman Pengaturan memiliki kartu **BETA & MONITORING** yang menampilkan status monitoring dan tombol **Catat event beta**.
 - Build debug menampilkan tombol **Uji error** untuk mengirim non-fatal ke Crashlytics; tombol ini tidak muncul pada build release.
 - Event Analytics yang dikirim hanya data teknis:

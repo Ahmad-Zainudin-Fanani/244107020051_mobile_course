@@ -1,0 +1,81 @@
+Bukti logcat peluncuran pertama tanpa persetujuan telemetri
+==========================================================
+Tanggal: 6 Desember 2026
+Perangkat: 2209116AG (Android 13 / API 33, serial 5751c2fd0013)
+Build: debug 1.4.0+15 (APK hasil merge dengan metadata Analytics)
+Kondisi: data aplikasi dibersihkan (pm clear), logcat dibersihkan, lalu
+aplikasi dibuka sekali. Tidak ada izin telemetri yang diberikan.
+
+1. Perintah
+-----------
+  adb -s 5751c2fd0013 shell pm clear com.example.week5_offline_notes
+  adb -s 5751c2fd0013 logcat -c
+  adb -s 5751c2fd0013 shell am start -n com.example.week5_offline_notes/.MainActivity
+  adb -s 5751c2fd0013 logcat -d --pid=<pid aplikasi>
+
+2. Baris log yang relevan
+-------------------------
+  12-06 23:16:56.792 19626 19976 I FA      : App measurement disabled via the manifest
+  12-06 23:16:56.804 19626 19976 V FA      : Persisting first open: 1796573816661
+  12-06 23:16:56.806 19626 19976 V FA      : App measurement setting deferred collection: true
+  12-06 23:16:56.823 19626 19976 D FA      : Event not sent since app measurement is disabled
+
+`App measurement disabled via the manifest` menunjukkan metadata
+`firebase_analytics_collection_enabled=false` dibaca. `deferred collection:
+true` menunjukkan koleksi ditunda. `Event not sent` menunjukkan event
+`first_open`/sesi tidak dikirim ke jaringan.
+
+3. Pemeriksaan negatif pada logcat
+----------------------------------
+  provider_or_init = 0
+    (tidak ada `FirebaseInitProvider` dan tidak ada
+     `FirebaseApp initialization successful`)
+  key_leak = 0
+    (tidak ada pola `AIza`, `bearer`, atau `x-goog-api-key`)
+  collection_enabled = 0
+    (tidak ada `App measurement collection enabled`)
+
+4. Pemeriksaan manifest APK hasil merge
+---------------------------------------
+Perintah:
+  aapt dump xmltree build/app/outputs/flutter-apk/app-debug.apk AndroidManifest.xml
+
+Hasil:
+  provider_matches = 0
+    (tidak ada `FirebaseInitProvider`)
+
+  firebase_analytics_collection_enabled       -> (type 0x12)0x0 (false)
+  firebase_analytics_collection_deferred      -> (type 0x12)0xffffffff (true)
+  google_analytics_adid_collection_enabled    -> (type 0x12)0x0 (false)
+  google_analytics_ssaid_collection_enabled   -> (type 0x12)0x0 (false)
+
+5. Pembukuan lokal yang tersisa
+-------------------------------
+Perintah:
+  adb -s 5751c2fd0013 shell run-as com.example.week5_offline_notes \
+    cat shared_prefs/com.google.android.gms.measurement.prefs.xml
+
+Keluaran (dipotong pada nilai yang tidak relevan):
+  <long name="first_open_time" value="1796573816661" />
+  <string name="gmp_app_id">1:102904564972:android:e53cc9d25cf46f064fa9c9</string>
+  <string name="app_instance_id">9e951169e9b4c79ed3c0826d5127aaa9</string>
+  <boolean name="has_been_opened" value="true" />
+  <boolean name="start_new_session" value="true" />
+  <boolean name="deferred_analytics_collection" value="true" />
+
+SDK tetap menulis pembukuan lokal (`app_instance_id`, `first_open_time`,
+timestamp sesi) meskipun koleksi dimatikan. Data ini berada di sandbox
+aplikasi, bukan event yang dikirim, dan tidak memuat isi catatan atau API key.
+Sisa ini dicatat sebagai R-05 pada risk register.
+
+6. Kesimpulan dan keterbatasan
+------------------------------
+- Tidak ada `FirebaseInitProvider` pada APK hasil merge.
+- Tidak ada inisialisasi Firebase tingkat aplikasi sebelum izin.
+- AppMeasurement membaca status disabled/deferred dan menolak mengirim event
+  (`Event not sent since app measurement is disabled`).
+- Tidak ada API key atau token pada logcat.
+- Bukti ini hanya berlaku untuk build debug yang diuji pada satu perangkat.
+  Build rilis memakai manifest yang sama, tetapi tidak dapat diperiksa dengan
+  `run-as` karena tidak debuggable. Setelah bukti diambil, data aplikasi
+  dibersihkan kembali dengan `pm clear`.

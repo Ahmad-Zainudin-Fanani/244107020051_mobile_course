@@ -1,0 +1,42 @@
+Bukti FLAG_SECURE di perangkat
+=============================
+Tanggal: 6 Desember 2026
+Perangkat: 2209116AG (Android 13 / API 33, serial 5751c2fd0013)
+Build: debug 1.4.0+15
+Layar: tab "Asisten" (dibungkus `SecureScreen` di `router.dart`)
+
+1. Flag jendela aktif
+---------------------
+Perintah:
+  adb -s 5751c2fd0013 shell dumpsys window windows
+
+Keluaran relevan:
+  Window #12 Window{... com.example.week5_offline_notes/...MainActivity}:
+    ...
+    fl=LAYOUT_IN_SCREEN SECURE LAYOUT_INSET_DECOR SPLIT_TOUCH
+       HARDWARE_ACCELERATED DRAWS_SYSTEM_BAR_BACKGROUNDS
+
+Flag `SECURE` (FLAG_SECURE) aktif pada jendela aplikasi saat layar Asisten
+ditampilkan.
+
+2. Percobaan tangkapan layar
+---------------------------
+Perintah:
+  adb -s 5751c2fd0013 shell screencap -p /sdcard/week15-secure-test.png
+
+Hasil:
+  screencap exit code = 1
+  -rw-rw---- 1 root everybody 0 ... /sdcard/week15-secure-test.png
+
+Sistem menolak tangkapan layar dan menghasilkan berkas 0 byte. Ini perilaku
+yang diharapkan dari FLAG_SECURE pada perangkat ini (MIUI/Android 13).
+Karena itu tidak ada berkas gambar layar Asisten yang dapat disertakan;
+menambahkan gambar hitam buatan akan menjadi bukti palsu.
+
+3. Keterbatasan
+---------------
+- Bukti ini menunjukkan flag dan penolakan tangkapan layar, bukan izin
+  screenshot. Pada perangkat lain, screencap dapat menghasilkan gambar hitam
+  alih-alih gagal.
+- FLAG_SECURE juga dipasang pada halaman detail catatan; halaman daftar
+  catatan tidak dibungkus karena tidak menampilkan isi catatan secara penuh.

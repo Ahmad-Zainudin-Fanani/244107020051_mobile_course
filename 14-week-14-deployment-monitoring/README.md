@@ -14,13 +14,13 @@
 - Membangun Android App Bundle (AAB) sebagai berkas yang biasanya diunggah ke track pengujian.
 - Menyiapkan Firebase Analytics dan Crashlytics untuk sinyal penggunaan dan error.
 - Meninjau hasil build serta menentukan tindak lanjut berdasarkan bukti yang benar-benar ada.
-- Mendokumentasikan distribusi dan monitoring secara jujur ketika Play Console/Firebase belum tersedia.
+- Mendokumentasikan distribusi dan status verifikasi monitoring secara jujur.
 
 ## Fitur
 
 - Aplikasi catatan Minggu 13 tetap dapat dijalankan dan diuji sebagai satu aplikasi utuh.
 - Kandidat rilis dinaikkan menjadi `1.3.0` dengan build `14` pada `pubspec.yaml`.
-- Pembungkus `Telemetry` menyiapkan Firebase Analytics dan Crashlytics, tetapi tetap aman ketika project Firebase belum ada (mode no-op).
+- Pembungkus `Telemetry` menginisialisasi Firebase Analytics dan Crashlytics menggunakan konfigurasi Android publik; status UI hanya menyatakan SDK siap, bukan bukti dashboard menerima data.
 - Halaman Pengaturan memiliki kartu **BETA & MONITORING** yang menampilkan status monitoring dan tombol **Catat event beta**.
 - Build debug menampilkan tombol **Uji error** untuk mengirim non-fatal ke Crashlytics; tombol ini tidak muncul pada build release.
 - Event Analytics yang dikirim hanya data teknis:
@@ -33,7 +33,7 @@
 | Paket / alat | Alasan |
 | :--- | :--- |
 | Flutter 3.47.2 / Dart 3.13.2 | Sama dengan versi yang dipakai minggu sebelumnya dan CI. |
-| `firebase_core` 5.2.0 | Inisialisasi Firebase tanpa `google-services.json` yang committed, memakai opsi dari `--dart-define`. |
+| `firebase_core` 5.2.0 | Inisialisasi Firebase memakai konfigurasi client publik pada `firebase_options.dart`. |
 | `firebase_analytics` 13.1.0 | Mengirim event penggunaan non-sensitif untuk memantau fitur beta. |
 | `firebase_crashlytics` 6.1.0 | Mencatat error fatal/non-fatal agar masalah build beta dapat ditelusuri. |
 | `flutter_riverpod` | Mempertahankan pengelolaan state aplikasi catatan. |
@@ -43,9 +43,10 @@
 | `flutter_test`, `flutter_lints` | Test aplikasi dan aturan analisis. |
 | `actions/upload-artifact@v4` | Mengarsipkan APK/AAB tanpa menaruh binary build ke Git. |
 
-Tidak ada `google-services.json`, keystore, token, atau nilai kredensial yang
-disimpan di repositori. Opsi Firebase dibaca dari `--dart-define` dan hanya
-dipakai saat build lokal dengan project Firebase yang valid. Folder Android
+Tidak ada `google-services.json`, keystore, atau token yang disimpan di
+repositori. Konfigurasi Firebase client Android ada pada `firebase_options.dart`
+dan resource Android publik yang diperlukan Analytics; nilai tersebut bukan
+rahasia server. `google-services.json` tetap lokal dan di-ignore. Folder Android
 disimpan khusus di minggu ini karena CI harus membangun APK dan AAB.
 
 ## Cara Menjalankan
@@ -70,28 +71,18 @@ Hasil build lokal berada di
 `build/app/outputs/flutter-apk/app-release.apk` dan
 `build/app/outputs/bundle/release/app-release.aab`.
 
-### Menghubungkan Firebase (opsional)
+### Konfigurasi Firebase
 
-Tanpa project Firebase, aplikasi tetap berjalan dan status di kartu
-**BETA & MONITORING** menjadi `Tidak aktif — Firebase belum dikonfigurasi`.
-Event dan error tidak dikirim, sehingga build beta tidak gagal.
-
-Jika project Firebase tersedia, jalankan `flutterfire configure` untuk
-menambahkan konfigurasi Android resmi, lalu bangun dengan opsi berikut
-(nilai di bawah hanya contoh; jangan commit nilai asli):
-
-```bash
-flutter build appbundle --release \
-  --dart-define=FIREBASE_API_KEY=contoh \
-  --dart-define=FIREBASE_APP_ID=contoh \
-  --dart-define=FIREBASE_MESSAGING_SENDER_ID=contoh \
-  --dart-define=FIREBASE_PROJECT_ID=contoh \
-  --dart-define=FIREBASE_STORAGE_BUCKET=contoh
-```
-
-`--dart-define` bukan tempat aman untuk secret jangka panjang karena nilainya
-dapat diekstrak dari aplikasi. Untuk rilis nyata, gunakan konfigurasi
-`flutterfire configure` dan lindungi berkas/kredensial yang dihasilkan.
+Aplikasi memakai project Firebase `catatan-saya-ad30a` (display name
+"Catatan Saya") yang dibuat khusus untuk identitas aplikasi ini
+(`com.example.week5_offline_notes`). Project Firebase Week 6
+(`campus-notify-cb7d5`) tidak dipakai lagi. Konfigurasi client publik tersedia
+di `lib/firebase_options.dart` dan resource Android yang diperlukan Analytics.
+`google-services.json` tidak diperlukan untuk build ini dan tetap lokal/di-ignore.
+Google Analytics sudah tertaut ke project ini (properti `567531267`, stream
+`16489757510`). Yang belum diverifikasi adalah penerimaan event pada dashboard
+Realtime; sampai itu terbukti, status aplikasi tetap `SDK SIAP` dan tidak
+menyatakan data sudah diterima server.
 
 ## Hasil
 
@@ -101,9 +92,9 @@ Pemeriksaan lokal terakhir:
 | :--- | :--- |
 | `dart format` | Tidak ada perubahan. |
 | `flutter analyze --fatal-infos` | Tidak ada issue. |
-| `flutter test` | 95 test lulus. |
-| Build APK release | Berhasil, 57,9 MB (60.717.592 byte). |
-| Build AAB release | Berhasil, 57,6 MB (60.441.063 byte). |
+| `flutter test` | 95 test lulus setelah perubahan status UI dan dokumentasi. |
+| Build APK release | Berhasil; dibangun ulang setelah konfigurasi Analytics diperbaiki. |
+| Build AAB release | Berhasil; dibangun ulang setelah konfigurasi Analytics diperbaiki. |
 | Pemasangan | APK terpasang di perangkat `2209116AG`. |
 | Versi terpasang | `versionName=1.3.0`, `versionCode=14`. |
 
@@ -113,7 +104,7 @@ dipasang, bukan mockup atau tangkapan dashboard:
 | Bukti | Keterangan |
 | :--- | :--- |
 | ![Aplikasi beta di perangkat](screenshots/01-aplikasi-beta-perangkat.png) | Aplikasi `1.3.0+14` berjalan di `2209116AG` — Android 13 (API 33), serial `5751c2fd0013`. |
-| ![Kartu Beta & Monitoring](screenshots/02-pengaturan-monitoring.png) | Kartu **BETA & MONITORING** pada build release; status `NONAKTIF` karena Firebase belum dikonfigurasi. |
+| ![Kartu Beta & Monitoring](screenshots/02-pengaturan-monitoring.png) | Kartu **BETA & MONITORING** pada build release; `SDK SIAP` berarti SDK berhasil diinisialisasi, bukan verifikasi penerimaan dashboard. |
 
 Status CI: workflow `ci` hijau pada PR #52 untuk commit `5b62b1f`
 ([run 47609205287](https://github.com/Ahmad-Zainudin-Fanani/244107020051_mobile_course/actions/runs/47609205287)).
@@ -130,16 +121,15 @@ berasal dari pemeriksaan yang benar-benar dijalankan.
 | Artefak | APK dan AAB release berhasil dibangun lokal dan disiapkan sebagai artefak CI. |
 | Signing | Debug key bawaan Flutter; belum layak untuk rilis produksi. |
 | Distribusi | Tidak diunggah ke Play Console atau Firebase App Distribution. |
-| Monitoring | Kode Analytics/Crashlytics siap, tetapi project Firebase belum tersedia. |
+| Monitoring | SDK Analytics/Crashlytics berhasil diinisialisasi pada perangkat. Tautan properti Analytics dan penerimaan dashboard belum diverifikasi. |
 | Secret | Tidak ada token, keystore, atau `google-services.json` di repositori. |
 
 ### Distribusi yang benar-benar dilakukan
 
-Play Console, Firebase project, `firebase` CLI, `flutterfire` CLI, dan autentikasi
-`gcloud` tidak tersedia pada lingkungan pengerjaan. Karena itu tidak ada track
-pengujian internal yang dibuat dan AAB tidak diunggah. Sebagai pengganti yang
-jujur, kandidat rilis dipasang secara privat melalui `adb` pada satu perangkat
-uji, lalu dijalankan untuk memeriksa versi, layar utama, dan kartu monitoring.
+Play Console dan Firebase App Distribution tidak digunakan, sehingga tidak ada
+track pengujian internal yang dibuat dan AAB tidak diunggah. Sebagai pengganti
+yang jujur, kandidat rilis dipasang secara privat melalui `adb` pada satu
+perangkat uji, lalu dijalankan untuk memeriksa versi, layar utama, dan kartu monitoring.
 
 Alternatif ini mendemonstrasikan bahwa APK release dapat dipasang dan dibuka,
 tetapi **tidak** membuktikan:
@@ -154,18 +144,17 @@ direkayasa. Semua bukti yang ditampilkan berasal dari build dan perangkat nyata.
 
 ### Monitoring pada build yang diuji
 
-Karena tidak ada project Firebase, `Telemetry.initialize()` menangkap kegagalan
-inisialisasi dan mengubah seluruh pengiriman menjadi no-op. Status di perangkat
-adalah `Tidak aktif — Firebase belum dikonfigurasi` dan badge `NONAKTIF`.
+Firebase App, Crashlytics, dan Analytics berhasil diinisialisasi pada perangkat
+setelah resource Android publik ditambahkan. Google Analytics sudah tertaut ke
+project `catatan-saya-ad30a` (properti `567531267`, stream `16489757510`).
+Event `beta_feedback_sent` dipicu ulang setelah penautan dan diproses SDK
+(`FA: Logging telemetry for logEvent from database`), tetapi penerimaan event
+pada dashboard Realtime belum dibuktikan dari sisi server. Karena itu UI
+memakai status `SDK SIAP`, bukan `AKTIF`. Login OAuth Firebase CLI untuk scope
+Analytics ditolak Google dengan `403 restricted_client`, sehingga penautan
+dilakukan manual di Firebase Console.
 Tombol **Uji error** tidak terlihat pada build release karena dibatasi
-`kDebugMode`; tombol **Catat event beta** tetap terlihat, tetapi pengiriman
-mengembalikan `false` dan menampilkan pesan bahwa event belum terkirim.
-
-Saat project Firebase tersedia, langkah berikutnya adalah menjalankan
-`flutterfire configure`, menambahkan plugin Gradle Google Services/Crashlytics,
-membangun ulang, lalu memverifikasi event `beta_feedback_sent` dan non-fatal
-`uji_non_fatal_beta` di dashboard. Langkah itu belum dilakukan dan tidak
-diklaim sudah berhasil.
+`kDebugMode`; penerimaan laporan Crashlytics di dashboard juga belum diverifikasi.
 
 ### Data yang tidak dikirim
 
@@ -179,10 +168,9 @@ Analytics/Crashlytics dan tidak ditulis ke log. Detail ada di
 1. Saya membedakan artefak build dari rilis terdistribusi. APK/AAB yang berhasil
    dibangun belum berarti aplikasi sudah diuji oleh pengguna; tanpa unggahan ke
    track pengujian, statusnya tetap kandidat lokal.
-2. Saya memilih membuat `Telemetry` sebagai pembungkus dengan fallback no-op
-   agar aplikasi beta tidak bergantung pada project Firebase yang belum ada.
-   Keputusan ini membuat build tetap dapat diuji, tetapi juga berarti sinyal
-   monitoring tidak dapat diverifikasi pada perangkat saat ini.
+2. Saya membuat `Telemetry` sebagai pembungkus agar event teknis non-sensitif
+   dapat dikirim tanpa mencampur data catatan. SDK berhasil diinisialisasi pada
+   perangkat, tetapi dashboard masih perlu diverifikasi secara terpisah.
 3. Saya menguji pengiriman event dengan penyedia palsu (fake sender), sehingga
    nama event dan parameter dapat diperiksa tanpa dashboard. Test juga
    memastikan tidak ada judul atau isi catatan yang ikut terkirim.
@@ -193,21 +181,23 @@ Analytics/Crashlytics dan tidak ditulis ke log. Detail ada di
 5. Saya menaikkan build number menjadi `14` dan memeriksa `versionName`/
    `versionCode` lewat `dumpsys`, sehingga berkas yang dipasang dapat
    dihubungkan dengan versi di `pubspec.yaml`.
-6. Saya memilih tidak mengarang bukti dashboard atau distribusi. Keterbatasan
-   Play Console/Firebase dicatat sebagai batasan, bukan sebagai hasil yang
-   seolah-olah sudah tercapai.
+6. Saya memilih tidak mengarang bukti dashboard atau distribusi. Penautan
+   Analytics sudah dilakukan, tetapi verifikasi penerimaan dashboard dan
+   distribusi Play Console/Firebase App Distribution dicatat sebagai tindak
+   lanjut, bukan sebagai hasil yang seolah-olah sudah tercapai.
 
 ## Batasan
 
-- Tidak ada project Firebase, akun Play Console, `firebase` CLI, `flutterfire`
-  CLI, maupun autentikasi `gcloud` pada lingkungan pengerjaan.
-- Distribusi ke track pengujian internal atau Firebase App Distribution belum
-  dilakukan; bukti distribusi hanya pemasangan privat melalui `adb`.
-- Dashboard Analytics dan Crashlytics belum diverifikasi karena tidak ada
-  project tujuan. Status di perangkat adalah `NONAKTIF`.
-- Plugin Gradle Google Services/Crashlytics belum ditambahkan. Jalur yang
-  disiapkan untuk rilis nyata adalah `flutterfire configure`, bukan commit
-  `google-services.json`.
+- Project Firebase tersedia dan SDK berhasil diinisialisasi. Properti Google
+  Analytics sudah tertaut, tetapi penerimaan event pada dashboard belum
+  diverifikasi; laporan Crashlytics juga belum diperiksa.
+- Login OAuth Firebase CLI untuk scope Analytics gagal dengan `403 restricted_client`.
+- Akun Play Console dan distribusi ke track pengujian internal atau Firebase App
+  Distribution belum tersedia; bukti distribusi hanya pemasangan privat melalui `adb`.
+- Dashboard Analytics dan Crashlytics belum diverifikasi. Status perangkat
+  adalah `SDK SIAP` dan tidak menyatakan data sudah diterima di dashboard.
+- `google-services.json` tidak diperlukan/di-commit; konfigurasi Android client
+  publik disediakan melalui resource Android dan `firebase_options.dart`.
 - APK/AAB masih memakai debug signing dan tidak boleh diedarkan sebagai
   aplikasi produksi.
 - Artefak CI disimpan 7 hari dan bukan rilis GitHub/Play Store.

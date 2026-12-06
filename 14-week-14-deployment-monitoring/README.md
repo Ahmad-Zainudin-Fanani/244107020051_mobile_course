@@ -106,8 +106,10 @@ dipasang, bukan mockup atau tangkapan dashboard:
 | ![Aplikasi beta di perangkat](screenshots/01-aplikasi-beta-perangkat.png) | Aplikasi `1.3.0+14` berjalan di `2209116AG` — Android 13 (API 33), serial `5751c2fd0013`. |
 | ![Kartu Beta & Monitoring](screenshots/02-pengaturan-monitoring.png) | Kartu **BETA & MONITORING** pada build release; `AKTIF` ditampilkan setelah event `beta_feedback_sent` terverifikasi di dashboard Realtime Analytics. |
 
-Status CI: workflow `ci` hijau pada PR #52 untuk commit `5b62b1f`
-([run 47609205287](https://github.com/Ahmad-Zainudin-Fanani/244107020051_mobile_course/actions/runs/47609205287)).
+Status CI: workflow `ci` hijau pada PR #56 untuk commit `407b952`
+([run 47650008017](https://github.com/Ahmad-Zainudin-Fanani/244107020051_mobile_course/actions/runs/47650008017)),
+lalu hijau lagi pada PR #57 saat penggabungan ke `main`
+([run 47651362762](https://github.com/Ahmad-Zainudin-Fanani/244107020051_mobile_course/actions/runs/47651362762)).
 Screenshot lokal tetap bukan pengganti status CI, tetapi keduanya sama-sama
 berasal dari pemeriksaan yang benar-benar dijalankan.
 

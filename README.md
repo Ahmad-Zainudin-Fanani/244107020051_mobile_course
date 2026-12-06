@@ -77,8 +77,6 @@ Minggu 13 tidak menghitung cakupan karena target codelab minggu ini adalah
 otomasi pipeline dan artefak build, bukan pengukuran coverage. Build Minggu 13
 memakai debug signing, bukan rilis produksi.
 
-Laporan menyeluruh: [ringkasan portofolio](portfolio-summary.md).
-
 Status CI Minggu 13: hijau pada PR #48 (develop) dan PR #49 (main); workflow
 menjalankan format, analyze, test, lalu membangun APK dan AAB. Build memakai
 debug signing dan tidak menyatakan rilis Play Store.

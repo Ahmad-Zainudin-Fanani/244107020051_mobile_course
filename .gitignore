@@ -15,7 +15,9 @@
 !12-week-12-testing-quality-assurance/coverage/**
 
 # Scaffolding platform tidak disimpan; buat ulang dengan `flutter create .`.
-**/android/
+0[1-9]-*/android/
+1[0-2]-*/android/
+1[4-9]-*/android/
 **/ios/
 **/linux/
 **/macos/
@@ -26,3 +28,4 @@
 **/.idea/
 **/local.properties
 **/GeneratedPluginRegistrant.*
+!13-week-13-ci-cd-automation/.metadata

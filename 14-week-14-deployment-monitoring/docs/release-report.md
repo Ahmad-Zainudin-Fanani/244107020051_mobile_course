@@ -19,8 +19,10 @@
 
 Workflow CI menautkan hasil ke commit pemicu dan menjalankan format, analisis,
 test, build APK, build AAB, lalu mengunggah dua berkas sebagai artefak selama
-7 hari dengan nama `minggu-14-android-builds`. Status hijau CI diperiksa pada
-pull request sebelum merge; artefak baru tersedia setelah workflow berjalan.
+7 hari dengan nama `minggu-14-android-builds`. Workflow `ci` hijau pada PR #52
+untuk commit `5b62b1f`
+([run 47609205287](https://github.com/Ahmad-Zainudin-Fanani/244107020051_mobile_course/actions/runs/47609205287));
+artefak tersedia pada run tersebut.
 
 Nomor build `14` dan versi `1.3.0` dinaikkan dari kandidat Minggu 13
 (`1.2.0+13`). Pemeriksaan `dumpsys package` pada perangkat uji menunjukkan

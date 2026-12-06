@@ -87,8 +87,9 @@ Status CI Minggu 13: hijau pada PR #48 (develop) dan PR #49 (main); workflow
 menjalankan format, analyze, test, lalu membangun APK dan AAB. Build memakai
 debug signing dan tidak menyatakan rilis Play Store.
 
-Status CI Minggu 14 mengikuti alur PR ke `develop` lalu `main`; hasilnya dapat
-diperiksa pada halaman Actions commit terkait. Workflow menjalankan format,
-analyze, 95 test, build APK/AAB, dan mengunggah artefak `minggu-14-android-builds`.
-Karena project Firebase dan Play Console tidak tersedia, build Minggu 14 tidak
-didistribusikan dan dashboard monitoring tidak diverifikasi.
+Status CI Minggu 14: hijau pada PR #52 (develop) untuk commit `5b62b1f`; workflow
+menjalankan format, analyze, 95 test, build APK/AAB, dan mengunggah artefak
+`minggu-14-android-builds`. Alur berlanjut ke PR `develop` → `main` dengan
+pemeriksaan yang sama. Karena project Firebase dan Play Console tidak tersedia,
+build Minggu 14 tidak didistribusikan dan dashboard monitoring tidak
+diverifikasi.

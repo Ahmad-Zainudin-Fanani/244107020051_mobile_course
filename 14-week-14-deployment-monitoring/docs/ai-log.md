@@ -18,21 +18,30 @@ analisis.
 ## Verifikasi yang dilakukan
 
 - `flutter analyze --fatal-infos` dijalankan dan hasilnya tanpa issue.
-- `flutter test` dijalankan; seluruh 95 test lulus, termasuk test telemetry dan
-  alur pembuatan catatan.
+- `flutter test` dijalankan setelah perubahan; seluruh 95 test lulus, termasuk
+  test telemetry dan alur pembuatan catatan.
 - APK dan AAB release dibangun ulang dari sumber minggu ini, lalu APK dipasang
   pada perangkat `2209116AG`.
 - `dumpsys package` dipakai untuk memastikan `versionName=1.3.0` dan
   `versionCode=14` benar-benar terpasang.
-- Screenshot kartu monitoring diambil dari perangkat setelah halaman digulir;
-  status `NONAKTIF` sesuai kondisi tanpa project Firebase.
-- Pencarian pada kode memastikan tidak ada `google-services.json`, keystore,
-  token, atau nilai kredensial yang ditambahkan ke repositori.
+- Resource Android publik ditambahkan agar Analytics native mendapat
+  `google_app_id`; log perangkat tidak lagi menampilkan `Missing google_app_id`.
+- Konfigurasi diarahkan ke project `catatan-saya-ad30a`, project Firebase yang
+  dibuat khusus untuk `com.example.week5_offline_notes`; resource Android dan
+  `firebase_options.dart` diperbarui ke app ID project tersebut.
+- Event `beta_feedback_sent` dipicu ulang setelah penautan Google Analytics dan
+  diproses SDK (`FA: Logging telemetry for logEvent from database`); penerimaan
+  pada dashboard Realtime belum diverifikasi. Screenshot kartu monitoring
+  menampilkan `SDK SIAP`.
+- `google-services.json` tetap di-ignore dan tidak ditambahkan ke repositori;
+  konfigurasi client publik terdapat pada `firebase_options.dart` dan resource Android.
 
 ## Hal yang tidak diklaim
 
 AI tidak dipakai sebagai bukti bahwa dashboard Analytics/Crashlytics sudah
-menerima data. Karena project Firebase dan Play Console tidak tersedia, tidak
-ada tangkapan dashboard, undangan tester, atau hasil distribusi yang dibuat.
-Kesimpulan pada laporan dibatasi pada build, test, pemasangan, dan tampilan
-perangkat yang benar-benar diperiksa.
+menerima data. Properti Google Analytics sudah tertaut ke project, tetapi
+penerimaan event pada dashboard Realtime belum diverifikasi; Play
+Console/Firebase App Distribution tidak digunakan. Tidak ada tangkapan
+dashboard, undangan tester, atau hasil distribusi yang dibuat. Kesimpulan
+dibatasi pada build, test, pemasangan, log perangkat, dan tampilan yang
+benar-benar diperiksa.

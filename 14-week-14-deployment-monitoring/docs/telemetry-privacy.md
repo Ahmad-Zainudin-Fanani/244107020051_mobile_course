@@ -18,21 +18,22 @@ sengaja tidak dikirim.
 - API key Gemini atau kredensial lain.
 - Nama, email, nomor telepon, atau identitas pengguna.
 - Lokasi, kontak, berkas pribadi, atau data perangkat yang tidak diperlukan.
-- Nilai `--dart-define` Firebase (hanya dipakai untuk inisialisasi).
+- Konfigurasi Firebase berupa pengenal client publik, bukan data telemetry pengguna.
 
 ## Pengamanan
 
 - Tidak ada `google-services.json`, keystore, token, atau secret di repositori.
-- Opsi Firebase hanya dibaca dari `--dart-define` pada build yang membutuhkannya.
+- Opsi Firebase Android tersedia sebagai konfigurasi client publik; `google-services.json`
+  tetap lokal dan tidak di-commit.
 - `Telemetry` menangkap kegagalan inisialisasi dan pengiriman; aplikasi tetap
-  berjalan tanpa monitoring.
+  berjalan bila layanan monitoring gagal.
 - Tombol **Uji error** hanya tampil pada build debug (`kDebugMode`).
 - Log debug tidak mencetak isi catatan atau nilai kredensial.
 
 ## Status verifikasi
 
-Pada lingkungan pengerjaan tidak ada project Firebase, sehingga event dan
-laporan error tidak terkirim. Status di perangkat adalah
-`Tidak aktif — Firebase belum dikonfigurasi`. Setelah project tersedia dan
-`flutterfire configure` dijalankan, event di atas perlu diverifikasi ulang di
-dashboard sebelum dianggap aktif.
+Firebase SDK berhasil diinisialisasi pada perangkat dengan project
+`catatan-saya-ad30a`, yang dibuat khusus untuk aplikasi ini. Properti Google
+Analytics sudah tertaut (properti `567531267`, stream `16489757510`), tetapi
+penerimaan event pada dashboard Realtime serta laporan Crashlytics belum
+diverifikasi. UI menyatakan `SDK SIAP` dan tidak mengklaim dashboard aktif.

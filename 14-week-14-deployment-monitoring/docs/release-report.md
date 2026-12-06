@@ -13,7 +13,7 @@
 | Versi terpasang | `versionName=1.3.0`, `versionCode=14` |
 | Signing | Debug key scaffold Flutter; bukan signing produksi |
 | Distribusi | Tidak diunggah ke Play Console atau Firebase App Distribution |
-| Monitoring | SDK Firebase Analytics/Crashlytics berhasil diinisialisasi; dashboard belum diverifikasi |
+| Monitoring | Analytics terverifikasi aktif di dashboard Realtime; laporan Crashlytics belum diverifikasi |
 
 ## Rangkaian kandidat
 
@@ -36,14 +36,15 @@ dihubungkan dengan sumber kandidat.
    `screenshots/01-aplikasi-beta-perangkat.png`.
 3. Halaman Pengaturan digulir sampai kartu **BETA & MONITORING** terlihat;
    hasilnya disimpan sebagai `screenshots/02-pengaturan-monitoring.png`.
-4. Kartu menampilkan `SDK SIAP`; ini menandakan SDK terinisialisasi, bukan bukti
-   event diterima di dashboard Analytics.
+4. Kartu menampilkan `AKTIF` setelah event `beta_feedback_sent` terverifikasi
+   diterima di dashboard Realtime Analytics.
 5. Tombol **Uji error** tidak tampil pada build release karena dibatasi
    `kDebugMode`.
 
 Pemasangan privat ini bukan pengganti distribusi track pengujian. Tidak ada
-tester yang diundang, tidak ada unggahan AAB, dan tidak ada dashboard yang
-diperiksa.
+tester yang diundang dan tidak ada unggahan AAB. Dashboard Analytics Realtime
+diperiksa secara manual setelah event dikirim, tetapi dashboard Crashlytics
+belum diperiksa.
 
 ## Temuan
 
@@ -56,9 +57,10 @@ diperiksa.
   melaporkan `App measurement initialized` untuk app ID project baru.
 - Tombol event mengonfirmasi panggilan `beta_feedback_sent` diproses SDK dari
   sisi aplikasi. Google Analytics sudah tertaut ke project (properti
-  `567531267`, stream `16489757510`), tetapi penerimaan event pada dashboard
-  Realtime belum diklaim karena belum diperiksa dari sisi server.
-- Status `SDK SIAP` di UI sengaja tidak menyatakan dashboard monitoring aktif.
+  `567531267`, stream `16489757510`) dan dashboard Realtime menampilkan
+  `beta_feedback_sent` dengan event count 1 pada 6 Des 2026 pukul 19:18.
+- Status UI `AKTIF` merujuk pada penerimaan Analytics yang sudah diverifikasi;
+  laporan Crashlytics belum diverifikasi.
 - Event `note_created` dapat dipicu dari dua jalur (dialog dan quick add) dan
   diuji dengan fake sender. Parameter yang diperiksa hanya `source`.
 - Non-fatal `uji_non_fatal_beta` hanya dapat dikirim dari build debug; build
@@ -69,21 +71,16 @@ diperiksa.
 ## Keputusan
 
 Kandidat lolos pemeriksaan lokal, tetapi belum siap diedarkan.
-Properti Google Analytics sudah tertaut; verifikasi penerimaan event pada
-dashboard Analytics dan laporan Crashlytics masih harus dilakukan. Signing
-release terlindungi dan track pengujian juga belum tersedia. Tidak ada klaim
-bahwa dashboard sudah menerima data.
+Analytics sudah terbukti menerima event; verifikasi laporan Crashlytics masih
+harus dilakukan. Signing release terlindungi dan track pengujian juga belum
+tersedia. Dashboard Crashlytics tidak diklaim sudah menerima data.
 
 ## Tindak lanjut
 
-1. Buka dashboard Realtime Analytics project `catatan-saya-ad30a` dan pastikan
-   event `beta_feedback_sent` benar-benar diterima.
-2. Verifikasi laporan non-fatal `uji_non_fatal_beta` pada dashboard Crashlytics.
-3. Unggah AAB ke track internal atau Firebase App Distribution,
+1. Verifikasi laporan non-fatal `uji_non_fatal_beta` pada dashboard Crashlytics.
+2. Unggah AAB ke track internal atau Firebase App Distribution,
    lalu undang tester terbatas.
-4. Jadikan verifikasi dashboard pada langkah 1–2 sebagai syarat sebelum
-   mengambil keputusan rilis.
-5. Ganti debug signing dengan keystore rilis yang disimpan sebagai secret
+3. Ganti debug signing dengan keystore rilis yang disimpan sebagai secret
    terproteksi dan tidak pernah masuk repositori.
 
 ## Refleksi

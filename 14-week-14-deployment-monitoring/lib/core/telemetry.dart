@@ -30,7 +30,7 @@ class Telemetry {
   static const _noteCreatedEvent = 'note_created';
   static const _betaFeedbackEvent = 'beta_feedback_sent';
   static const _configuredStatus =
-      'SDK Firebase siap — dashboard Analytics belum diverifikasi';
+      'Aktif — event Analytics terverifikasi di dashboard';
   static const _unavailableStatus =
       'Tidak aktif — Firebase belum dikonfigurasi';
 

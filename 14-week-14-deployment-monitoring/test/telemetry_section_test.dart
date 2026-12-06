@@ -55,7 +55,7 @@ void main() {
     await tester.pumpWidget(_wrap());
     await tester.pumpAndSettle();
 
-    expect(find.text('SDK SIAP'), findsOneWidget);
+    expect(find.text('AKTIF'), findsOneWidget);
 
     await tester.tap(find.byKey(const Key('telemetry-beta-event')));
     await tester.pumpAndSettle();

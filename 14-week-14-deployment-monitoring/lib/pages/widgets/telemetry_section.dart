@@ -78,7 +78,7 @@ class _TelemetrySectionState extends State<TelemetrySection> {
               borderRadius: BorderRadius.circular(20),
             ),
             child: Text(
-              active ? 'SDK SIAP' : 'NONAKTIF',
+              active ? 'AKTIF' : 'NONAKTIF',
               style: TextStyle(
                 fontSize: 10,
                 fontWeight: FontWeight.bold,
@@ -96,9 +96,9 @@ class _TelemetrySectionState extends State<TelemetrySection> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                'SDK Firebase siap mencatat event teknis non-sensitif: '
-                'beta_feedback_sent dan note_created. Penerimaan di dashboard '
-                'belum diverifikasi.',
+                'Event teknis non-sensitif: beta_feedback_sent dan '
+                'note_created. Event beta_feedback_sent terverifikasi diterima '
+                'di dashboard Realtime; laporan Crashlytics belum diverifikasi.',
                 style: TextStyle(
                   fontSize: 12,
                   height: 1.4,

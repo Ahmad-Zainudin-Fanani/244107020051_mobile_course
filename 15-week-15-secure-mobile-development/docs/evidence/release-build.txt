@@ -1,0 +1,68 @@
+Bukti build rilis Minggu 15
+===========================
+Tanggal: 6 Desember 2026
+Versi: 1.4.0+15
+Lingkungan: Windows, Flutter 3.47.2 / Dart 3.13.2
+Alat: flutter build apk/appbundle, Gradle Android, R8
+
+Perintah APK
+------------
+flutter build apk --release --obfuscate --split-debug-info=build/symbols -P kotlin.incremental=false
+
+Hasil APK
+---------
+√ Built build\app\outputs\flutter-apk\app-release.apk (55.3MB)
+Durasi Gradle: 34.8s
+Ukuran byte: 57.993.227
+SHA-256: 4CD0717CF71FD882894D9CD447B69B54BCE5A8EEFDDAC26D24004C61E8F12AFD
+
+Perintah AAB
+------------
+flutter build appbundle --release --obfuscate --split-debug-info=build/symbols -P kotlin.incremental=false
+
+Hasil AAB
+---------
+√ Built build\app\outputs\bundle\release\app-release.aab (55.0MB)
+Durasi Gradle: 12.1s
+Ukuran byte: 57.705.656
+SHA-256: 559216F26DE5E798B87453E0ED164B4873C2345B6A113BE39110372794D1F3E7
+
+Simbol debug
+------------
+Folder build/symbols berisi 3 berkas:
+- app.android-arm.symbols   2.593.284 byte
+- app.android-arm64.symbols 3.026.328 byte
+- app.android-x64.symbols   3.026.864 byte
+
+Manifest build ini
+------------------
+- `FirebaseInitProvider` tidak ada pada APK hasil merge.
+- Metadata `firebase_analytics_collection_enabled=false`,
+  `firebase_analytics_collection_deferred=true`,
+  `google_analytics_adid_collection_enabled=false`, dan
+  `google_analytics_ssaid_collection_enabled=false` terpasang.
+- `allowBackup=false`, `fullBackupContent=false`,
+  `usesCleartextTraffic=false`, `networkSecurityConfig`, dan
+  `dataExtractionRules` terpasang.
+- Rincian ada di `after-manifest.txt`.
+
+Catatan font
+------------
+Build men-tree-shake MaterialIcons dan CupertinoIcons. Font CupertinoIcons
+tetap disertakan (cupertino_icons 2.0.0) karena go_router 18 memakai
+cupertino_ui yang merujuk font tersebut; tanpa dependensi itu build sebelumnya
+memperingatkan font yang hilang.
+
+Tanda tangan
+------------
+Tidak ada android/key.properties pada mesin build ini, sehingga Gradle memakai
+debug keystore sebagai fallback. Sertifikat: C=US, O=Android, CN=Android Debug.
+Artefak ini BUKAN artefak distribusi. Rincian ada di after-signing.txt dan
+risk-register.md (R-02, R-11).
+
+Keterbatasan
+------------
+- Build pertama menampilkan peringatan DWARF ELF dari Flutter; build akhir di
+  atas tidak menampilkannya lagi pada output yang tersimpan.
+- Tidak ada unggahan ke Play Console atau Firebase App Distribution.
+- Hash dapat berubah bila build dijalankan ulang karena metadata build.

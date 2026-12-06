@@ -1,0 +1,96 @@
+Bukti penyimpanan aman API key di perangkat
+==========================================
+Tanggal: 6 Desember 2026
+Perangkat: 2209116AG (Android 13 / API 33, serial 5751c2fd0013)
+Build: debug 1.4.0+15 (debug diperlukan agar `run-as` dapat membaca data
+aplikasi; build rilis tidak debuggable dan sengaja tidak dapat diperiksa
+dengan cara ini)
+Nilai uji: key PALSU berawalan `AIzaUJI-` (31 karakter) yang diketik manual
+ke kolom API key, lalu tombol "Simpan key" ditekan. Nilai ini bukan kredensial;
+nilai lengkapnya tidak disalin ke dokumen ini.
+
+1. Daftar shared_prefs setelah penyimpanan
+------------------------------------------
+Perintah:
+  adb -s 5751c2fd0013 shell run-as com.example.week5_offline_notes ls -la shared_prefs
+
+Keluaran:
+  total 26
+  drwxrwx--x 2 u0_a294 u0_a294 3488 2026-12-06 23:05 .
+  drwx------ 8 u0_a294 u0_a294 3488 2026-12-06 23:00 ..
+  -rw-rw---- 1 u0_a294 u0_a294  536 FlutterSecureKeyStorage:com.example.week5_offline_notes.secure.xml
+  -rw-rw---- 1 u0_a294 u0_a294  240 FlutterSecureStorageConfiguration:com.example.week5_offline_notes.secure.xml
+  -rw-rw---- 1 u0_a294 u0_a294  148 FlutterSharedPreferences.xml
+  -rw-rw---- 1 u0_a294 u0_a294  267 2026-12-06 23:05 com.example.week5_offline_notes.secure.xml
+  -rw-rw---- 1 u0_a294 u0_a294  792 com.google.android.gms.measurement.prefs.xml
+
+Berkas 267 byte bertanggal 23:05 (waktu tombol Simpan ditekan) adalah
+namespace secure storage yang dipakai aplikasi.
+
+2. Preferensi biasa tidak memuat API key
+----------------------------------------
+Perintah:
+  adb -s 5751c2fd0013 shell run-as com.example.week5_offline_notes \
+    cat shared_prefs/FlutterSharedPreferences.xml
+
+Keluaran:
+  <?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+  <map>
+      <string name="flutter.last_opened_at">2026-12-06T23:00:00.665721</string>
+  </map>
+
+Hanya timestamp "Terakhir Dibuka". Tidak ada API key di SharedPreferences
+biasa.
+
+3. API key tersimpan sebagai ciphertext
+---------------------------------------
+Perintah:
+  adb -s 5751c2fd0013 shell run-as com.example.week5_offline_notes \
+    cat "shared_prefs/com.example.week5_offline_notes.secure.xml"
+
+Keluaran (ciphertext, dipotong dengan penanda ...):
+  <?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+  <map>
+      <string name="VGhpcyBpcyB0aGUgcHJlZml4IGZvciBhIHNlY3VyZSBzdG9yYWdlCg_gemini_api_key">
+  XMX3wdJu67iO99TdzCPzZkB8zUfWMU2N7QVfCkiiUFbG6nDZI1NA773c5DdEmISaPQvDUaQ1++d9
+  13XTqw==
+      </string>
+  </map>
+
+Nama entri adalah base64 dari prefix secure storage + `_gemini_api_key`.
+Nilainya ciphertext AES-GCM; nilai uji tidak muncul sebagai teks biasa.
+
+4. Pemeriksaan teks biasa
+-------------------------
+Perintah (dijalankan untuk setiap berkas):
+  adb -s 5751c2fd0013 shell run-as com.example.week5_offline_notes \
+    grep -c AIzaUJI "shared_prefs/<nama-berkas>"
+
+Hasil:
+  FlutterSharedPreferences.xml                                          : 0
+  com.example.week5_offline_notes.secure.xml                           : 0
+  FlutterSecureKeyStorage:com.example.week5_offline_notes.secure.xml   : 0
+  FlutterSecureStorageConfiguration:com.example.week5_offline_notes.secure.xml : 0
+
+5. Konfigurasi algoritme
+------------------------
+Perintah:
+  adb -s 5751c2fd0013 shell run-as com.example.week5_offline_notes \
+    cat "shared_prefs/FlutterSecureStorageConfiguration:com.example.week5_offline_notes.secure.xml"
+
+Keluaran:
+  <map>
+      <string name="FlutterSecureSAlgorithmStorage">AES_GCM_NoPadding</string>
+      <string name="FlutterSecureSAlgorithmKey">RSA_ECB_OAEPwithSHA_256andMGF1Padding</string>
+  </map>
+
+Ini membuktikan opsi eksplisit di `SecureStorage` benar-benar dipakai di
+perangkat, bukan hanya di unit test.
+
+6. Kesimpulan
+-------------
+- API key uji tersimpan di secure storage terenkripsi, bukan di
+  SharedPreferences biasa.
+- Tidak ada salinan teks biasa dari nilai uji pada berkas preferensi.
+- Setelah bukti ini diambil, data aplikasi dibersihkan (pm clear) dan key uji
+  dihapus. Tidak ada kredensial nyata yang digunakan atau disimpan.

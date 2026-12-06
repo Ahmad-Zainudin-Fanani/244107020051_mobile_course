@@ -271,3 +271,62 @@ jobs:
             14-week-14-deployment-monitoring/build/app/outputs/bundle/release/app-release.aab
           if-no-files-found: error
           retention-days: 7
+
+  week15-secure:
+    name: week 15 - security review and release hardening
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: read
+
+    concurrency:
+      group: ${{ github.workflow }}-week15-${{ github.ref }}
+      cancel-in-progress: true
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.47.2'
+          cache: true
+
+      - name: Week 15 - install SQLite for FFI tests
+        run: sudo apt-get update && sudo apt-get install -y libsqlite3-dev
+
+      - name: Week 15 - install dependencies
+        working-directory: 15-week-15-secure-mobile-development
+        run: flutter pub get
+
+      - name: Week 15 - formatting check
+        working-directory: 15-week-15-secure-mobile-development
+        run: dart format --set-exit-if-changed lib test
+
+      - name: Week 15 - static analysis
+        working-directory: 15-week-15-secure-mobile-development
+        run: flutter analyze --fatal-infos
+
+      - name: Week 15 - unit and widget tests
+        working-directory: 15-week-15-secure-mobile-development
+        run: flutter test
+
+      # Artefak ini memakai debug signing bila tidak ada key.properties.
+      # Hanya untuk verifikasi; bukan berkas distribusi produksi.
+      - name: Week 15 - build obfuscated release APK
+        working-directory: 15-week-15-secure-mobile-development
+        run: flutter build apk --release --obfuscate --split-debug-info=build/symbols
+
+      - name: Week 15 - build obfuscated release AAB
+        working-directory: 15-week-15-secure-mobile-development
+        run: flutter build appbundle --release --obfuscate --split-debug-info=build/symbols
+
+      - name: Week 15 - upload Android builds and symbols
+        uses: actions/upload-artifact@v4
+        with:
+          name: minggu-15-android-builds
+          path: |
+            15-week-15-secure-mobile-development/build/app/outputs/flutter-apk/app-release.apk
+            15-week-15-secure-mobile-development/build/app/outputs/bundle/release/app-release.aab
+            15-week-15-secure-mobile-development/build/symbols/
+          if-no-files-found: error
+          retention-days: 7

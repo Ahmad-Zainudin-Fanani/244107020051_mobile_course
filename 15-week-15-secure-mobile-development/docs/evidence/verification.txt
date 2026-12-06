@@ -1,0 +1,44 @@
+Bukti verifikasi kode Minggu 15
+===============================
+Tanggal: 6 Desember 2026
+Versi: 1.4.0+15
+
+1. Format
+---------
+Perintah: dart format --output=none --set-exit-if-changed lib test
+Hasil: Formatted 73 files (0 changed) in 0.23 seconds.
+Exit code: 0
+
+2. Analisis statis
+------------------
+Perintah: flutter analyze --fatal-infos
+Hasil: No issues found! (ran in 44.9s)
+Exit code: 0
+
+3. Test
+-------
+Perintah: flutter test
+Hasil: 00:14 +126: All tests passed!
+Exit code: 0
+
+Test keamanan yang termasuk dalam 126 test:
+- test/security_config_test.dart: izin advertensi dihapus, backup/cleartext
+  dikunci, network security config hanya memercayai CA sistem, aturan
+  ekstraksi data, FirebaseInitProvider dilepas, metadata Analytics
+  disabled/deferred dan AD-ID/SSAID mati, konfigurasi R8/minify/shrink,
+  pembacaan key.properties.
+- test/sensitive_data_test.dart: redaksi API key, bearer token, pasangan
+  kunci rahasia, email, dan teks normal.
+- test/screen_security_test.dart: referensi ganda FLAG_SECURE, pelepasan
+  terakhir, dan kegagalan platform.
+- test/api_key_store_test.dart: trim, nilai kosong menghapus entri, opsi
+  Android eksplisit.
+- test/telemetry_test.dart: no-op tanpa Firebase, pencabutan izin
+  menghentikan pengiriman, kegagalan SDK tidak dilempar.
+- test/telemetry_section_test.dart: default menolak, tombol nonaktif,
+  callback sakelar.
+- test/gemini_stream_test.dart: detail HTTP 400 dan event error stream
+  tidak membocorkan API key.
+
+Catatan: test dijalankan pada host Windows. Cache SQLite FFI disiapkan lokal
+sebagai workaround unduhan TLS host; cache tidak masuk repo.

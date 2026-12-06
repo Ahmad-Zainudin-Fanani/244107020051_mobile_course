@@ -11,6 +11,13 @@ jobs:
     name: analyze, format, test
     runs-on: ubuntu-latest
 
+    permissions:
+      contents: read
+
+    concurrency:
+      group: ${{ github.workflow }}-${{ github.ref }}
+      cancel-in-progress: true
+
     steps:
       - uses: actions/checkout@v4
 
@@ -190,3 +197,40 @@ jobs:
       - name: Week 12 - unit and widget tests with coverage
         working-directory: 12-week-12-testing-quality-assurance
         run: flutter test --coverage
+
+      - name: Week 13 - install SQLite for FFI tests
+        run: sudo apt-get update && sudo apt-get install -y libsqlite3-dev
+
+      - name: Week 13 - install dependencies
+        working-directory: 13-week-13-ci-cd-automation
+        run: flutter pub get
+
+      - name: Week 13 - formatting check
+        working-directory: 13-week-13-ci-cd-automation
+        run: dart format --set-exit-if-changed .
+
+      - name: Week 13 - static analysis
+        working-directory: 13-week-13-ci-cd-automation
+        run: flutter analyze --fatal-infos
+
+      - name: Week 13 - unit and widget tests
+        working-directory: 13-week-13-ci-cd-automation
+        run: flutter test
+
+      - name: Week 13 - build release APK
+        working-directory: 13-week-13-ci-cd-automation
+        run: flutter build apk --release
+
+      - name: Week 13 - build release AAB
+        working-directory: 13-week-13-ci-cd-automation
+        run: flutter build appbundle --release
+
+      - name: Week 13 - upload Android builds
+        uses: actions/upload-artifact@v4
+        with:
+          name: minggu-13-android-builds
+          path: |
+            13-week-13-ci-cd-automation/build/app/outputs/flutter-apk/app-release.apk
+            13-week-13-ci-cd-automation/build/app/outputs/bundle/release/app-release.aab
+          if-no-files-found: error
+          retention-days: 7

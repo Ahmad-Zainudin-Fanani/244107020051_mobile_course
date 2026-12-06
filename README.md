@@ -71,17 +71,14 @@ membangun APK dan AAB lalu menyimpannya sebagai artefak Actions selama 7 hari.
 | Minggu | Test otomatis | Cakupan `lib/` | Catatan |
 |:---:|---:|---:|---|
 | 12 | 84 | 87,9% | Unit, widget, dan integration test perangkat; detail di README Minggu 12. |
-| 13 | 85 | Tidak diukur | Unit/widget; APK dan AAB berhasil dibuat lokal, run CI menunggu PR. |
+| 13 | 85 | Tidak diukur | Unit/widget; APK dan AAB berhasil dibangun lokal dan di CI. |
 
 Minggu 13 tidak menghitung cakupan karena target codelab minggu ini adalah
-otomasi pipeline dan artefak build, bukan pengukuran coverage. Build lokal
-Minggu 13 memakai debug signing, bukan rilis produksi.
+otomasi pipeline dan artefak build, bukan pengukuran coverage. Build Minggu 13
+memakai debug signing, bukan rilis produksi.
 
-Laporan menyeluruh: [ringkasan portofolio](portfolio-summary.md), [refleksi
-minggu 1–13](notes/reflections/week-01-13.md), dan [jurnal minggu
-13](notes/learning-journal/week-13.md).
+Laporan menyeluruh: [ringkasan portofolio](portfolio-summary.md).
 
-Referensi mingguan: [catatan sumber Minggu 13](notes/resources/week-13.md).
-
-Status CI Minggu 13: run GitHub jarak jauh menunggu PR; build lokal memakai
+Status CI Minggu 13: hijau pada PR #48 (develop) dan PR #49 (main); workflow
+menjalankan format, analyze, test, lalu membangun APK dan AAB. Build memakai
 debug signing dan tidak menyatakan rilis Play Store.

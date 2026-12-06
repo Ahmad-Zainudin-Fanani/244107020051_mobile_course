@@ -16,10 +16,10 @@
 
 ## Status saat ini
 
-Minggu 13 dikerjakan pada branch `feat/ci-cd`. Hasil lokal sudah diverifikasi,
-tetapi CI GitHub jarak jauh belum berjalan pada branch PR. Hasil APK/AAB
-memakai debug signing; distribusi Play Store dan signing produksi belum
-dilakukan. Minggu 14–16 belum dikerjakan.
+Minggu 13 sudah dirilis ke `main` melalui PR #49 dan ditandai tag `v1.2.0`.
+Workflow CI hijau untuk seluruh minggu 1–13, termasuk build APK dan AAB.
+Hasil build memakai debug signing; distribusi Play Store dan signing produksi
+belum dilakukan. Minggu 14–16 belum dikerjakan.
 
 Laporan terperinci tersedia pada folder masing-masing minggu, khususnya laporan
 Minggu 12 dan [`13-week-13-ci-cd-automation/README.md`](13-week-13-ci-cd-automation/README.md).

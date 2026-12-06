@@ -80,9 +80,9 @@ Aplikasi memakai project Firebase `catatan-saya-ad30a` (display name
 di `lib/firebase_options.dart` dan resource Android yang diperlukan Analytics.
 `google-services.json` tidak diperlukan untuk build ini dan tetap lokal/di-ignore.
 Google Analytics sudah tertaut ke project ini (properti `567531267`, stream
-`16489757510`). Yang belum diverifikasi adalah penerimaan event pada dashboard
-Realtime; sampai itu terbukti, status aplikasi tetap `SDK SIAP` dan tidak
-menyatakan data sudah diterima server.
+`16489757510`). Event `beta_feedback_sent` terverifikasi diterima di dashboard
+Realtime pada 6 Des 2026 pukul 19:18 (event count 1), sehingga status UI menjadi
+`AKTIF` untuk Analytics. Laporan Crashlytics belum diverifikasi.
 
 ## Hasil
 
@@ -104,7 +104,7 @@ dipasang, bukan mockup atau tangkapan dashboard:
 | Bukti | Keterangan |
 | :--- | :--- |
 | ![Aplikasi beta di perangkat](screenshots/01-aplikasi-beta-perangkat.png) | Aplikasi `1.3.0+14` berjalan di `2209116AG` — Android 13 (API 33), serial `5751c2fd0013`. |
-| ![Kartu Beta & Monitoring](screenshots/02-pengaturan-monitoring.png) | Kartu **BETA & MONITORING** pada build release; `SDK SIAP` berarti SDK berhasil diinisialisasi, bukan verifikasi penerimaan dashboard. |
+| ![Kartu Beta & Monitoring](screenshots/02-pengaturan-monitoring.png) | Kartu **BETA & MONITORING** pada build release; `AKTIF` ditampilkan setelah event `beta_feedback_sent` terverifikasi di dashboard Realtime Analytics. |
 
 Status CI: workflow `ci` hijau pada PR #52 untuk commit `5b62b1f`
 ([run 47609205287](https://github.com/Ahmad-Zainudin-Fanani/244107020051_mobile_course/actions/runs/47609205287)).
@@ -121,7 +121,7 @@ berasal dari pemeriksaan yang benar-benar dijalankan.
 | Artefak | APK dan AAB release berhasil dibangun lokal dan disiapkan sebagai artefak CI. |
 | Signing | Debug key bawaan Flutter; belum layak untuk rilis produksi. |
 | Distribusi | Tidak diunggah ke Play Console atau Firebase App Distribution. |
-| Monitoring | SDK Analytics/Crashlytics berhasil diinisialisasi pada perangkat. Tautan properti Analytics dan penerimaan dashboard belum diverifikasi. |
+| Monitoring | Analytics aktif dan event `beta_feedback_sent` terverifikasi diterima di dashboard Realtime; laporan Crashlytics belum diverifikasi. |
 | Secret | Tidak ada token, keystore, atau `google-services.json` di repositori. |
 
 ### Distribusi yang benar-benar dilakukan
@@ -136,7 +136,6 @@ tetapi **tidak** membuktikan:
 
 - undangan tester atau pembatasan audiens pada track internal;
 - pemrosesan AAB oleh Play Console;
-- pengiriman event ke dashboard Analytics;
 - penerimaan laporan di dashboard Crashlytics.
 
 Tidak ada tangkapan layar dashboard, tautan distribusi, atau angka event yang
@@ -148,11 +147,12 @@ Firebase App, Crashlytics, dan Analytics berhasil diinisialisasi pada perangkat
 setelah resource Android publik ditambahkan. Google Analytics sudah tertaut ke
 project `catatan-saya-ad30a` (properti `567531267`, stream `16489757510`).
 Event `beta_feedback_sent` dipicu ulang setelah penautan dan diproses SDK
-(`FA: Logging telemetry for logEvent from database`), tetapi penerimaan event
-pada dashboard Realtime belum dibuktikan dari sisi server. Karena itu UI
-memakai status `SDK SIAP`, bukan `AKTIF`. Login OAuth Firebase CLI untuk scope
-Analytics ditolak Google dengan `403 restricted_client`, sehingga penautan
-dilakukan manual di Firebase Console.
+(`FA: Logging telemetry for logEvent from database`). Dashboard Realtime
+kemudian diperiksa pada 6 Des 2026 pukul 19:18 dan menampilkan
+`beta_feedback_sent` dengan event count 1, sehingga penerimaan server
+terverifikasi dan status UI dinaikkan menjadi `AKTIF`. Login OAuth Firebase CLI
+untuk scope Analytics ditolak Google dengan `403 restricted_client`, sehingga
+penautan dilakukan manual di Firebase Console.
 Tombol **Uji error** tidak terlihat pada build release karena dibatasi
 `kDebugMode`; penerimaan laporan Crashlytics di dashboard juga belum diverifikasi.
 
@@ -181,21 +181,21 @@ Analytics/Crashlytics dan tidak ditulis ke log. Detail ada di
 5. Saya menaikkan build number menjadi `14` dan memeriksa `versionName`/
    `versionCode` lewat `dumpsys`, sehingga berkas yang dipasang dapat
    dihubungkan dengan versi di `pubspec.yaml`.
-6. Saya memilih tidak mengarang bukti dashboard atau distribusi. Penautan
-   Analytics sudah dilakukan, tetapi verifikasi penerimaan dashboard dan
-   distribusi Play Console/Firebase App Distribution dicatat sebagai tindak
-   lanjut, bukan sebagai hasil yang seolah-olah sudah tercapai.
+6. Saya memilih tidak mengarang bukti dashboard atau distribusi. Penautan dan
+   verifikasi penerimaan Analytics dilakukan dengan pemeriksaan Realtime nyata,
+   sedangkan distribusi Play Console/Firebase App Distribution dicatat sebagai
+   tindak lanjut, bukan sebagai hasil yang seolah-olah sudah tercapai.
 
 ## Batasan
 
 - Project Firebase tersedia dan SDK berhasil diinisialisasi. Properti Google
-  Analytics sudah tertaut, tetapi penerimaan event pada dashboard belum
-  diverifikasi; laporan Crashlytics juga belum diperiksa.
+  Analytics sudah tertaut dan event `beta_feedback_sent` terverifikasi di
+  dashboard Realtime; laporan Crashlytics belum diperiksa.
 - Login OAuth Firebase CLI untuk scope Analytics gagal dengan `403 restricted_client`.
 - Akun Play Console dan distribusi ke track pengujian internal atau Firebase App
   Distribution belum tersedia; bukti distribusi hanya pemasangan privat melalui `adb`.
-- Dashboard Analytics dan Crashlytics belum diverifikasi. Status perangkat
-  adalah `SDK SIAP` dan tidak menyatakan data sudah diterima di dashboard.
+- Dashboard Crashlytics belum diverifikasi. Status `AKTIF` pada kartu monitoring
+  merujuk pada Analytics, bukan laporan Crashlytics.
 - `google-services.json` tidak diperlukan/di-commit; konfigurasi Android client
   publik disediakan melalui resource Android dan `firebase_options.dart`.
 - APK/AAB masih memakai debug signing dan tidak boleh diedarkan sebagai

@@ -34,6 +34,7 @@ sengaja tidak dikirim.
 
 Firebase SDK berhasil diinisialisasi pada perangkat dengan project
 `catatan-saya-ad30a`, yang dibuat khusus untuk aplikasi ini. Properti Google
-Analytics sudah tertaut (properti `567531267`, stream `16489757510`), tetapi
-penerimaan event pada dashboard Realtime serta laporan Crashlytics belum
-diverifikasi. UI menyatakan `SDK SIAP` dan tidak mengklaim dashboard aktif.
+Analytics sudah tertaut (properti `567531267`, stream `16489757510`) dan
+dashboard Realtime menampilkan `beta_feedback_sent` dengan event count 1 pada
+6 Des 2026 pukul 19:18. UI menyatakan `AKTIF` untuk Analytics; laporan
+Crashlytics belum diverifikasi.

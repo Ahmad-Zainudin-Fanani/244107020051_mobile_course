@@ -30,18 +30,20 @@ analisis.
   dibuat khusus untuk `com.example.week5_offline_notes`; resource Android dan
   `firebase_options.dart` diperbarui ke app ID project tersebut.
 - Event `beta_feedback_sent` dipicu ulang setelah penautan Google Analytics dan
-  diproses SDK (`FA: Logging telemetry for logEvent from database`); penerimaan
-  pada dashboard Realtime belum diverifikasi. Screenshot kartu monitoring
-  menampilkan `SDK SIAP`.
+  diproses SDK (`FA: Logging telemetry for logEvent from database`). Dashboard
+  Realtime kemudian menampilkan event tersebut dengan event count 1 (6 Des 2026,
+  19:18), sehingga penerimaan server terverifikasi. Screenshot kartu monitoring
+  menampilkan `AKTIF`.
 - `google-services.json` tetap di-ignore dan tidak ditambahkan ke repositori;
   konfigurasi client publik terdapat pada `firebase_options.dart` dan resource Android.
 
 ## Hal yang tidak diklaim
 
 AI tidak dipakai sebagai bukti bahwa dashboard Analytics/Crashlytics sudah
-menerima data. Properti Google Analytics sudah tertaut ke project, tetapi
-penerimaan event pada dashboard Realtime belum diverifikasi; Play
-Console/Firebase App Distribution tidak digunakan. Tidak ada tangkapan
+menerima data. Penerimaan event Analytics diverifikasi lewat pemeriksaan
+dashboard Realtime pada 6 Des 2026 pukul 19:18; laporan Crashlytics belum
+diperiksa. Play Console/Firebase App Distribution tidak digunakan. Tidak ada
+tangkapan
 dashboard, undangan tester, atau hasil distribusi yang dibuat. Kesimpulan
 dibatasi pada build, test, pemasangan, log perangkat, dan tampilan yang
 benar-benar diperiksa.

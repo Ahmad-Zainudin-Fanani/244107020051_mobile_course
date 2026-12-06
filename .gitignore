@@ -14,6 +14,11 @@
 !12-week-12-testing-quality-assurance/coverage/
 !12-week-12-testing-quality-assurance/coverage/**
 
+# Konfigurasi Firebase platform tetap lokal. Opsi runtime dibaca dari
+# lib/firebase_options.dart yang dihasilkan `flutterfire configure`.
+**/google-services.json
+**/GoogleService-Info.plist
+
 # Scaffolding platform tidak disimpan; buat ulang dengan `flutter create .`.
 0[1-9]-*/android/
 1[0-3]-*/android/

@@ -30,7 +30,7 @@ class _TelemetrySectionState extends State<TelemetrySection> {
     setState(() {
       _busy = false;
       _lastAction = sent
-          ? 'Event beta_feedback_sent terkirim.'
+          ? 'Event beta_feedback_sent diproses SDK.'
           : 'Event belum terkirim. ${Telemetry.status}.';
     });
   }
@@ -78,7 +78,7 @@ class _TelemetrySectionState extends State<TelemetrySection> {
               borderRadius: BorderRadius.circular(20),
             ),
             child: Text(
-              active ? 'AKTIF' : 'NONAKTIF',
+              active ? 'SDK SIAP' : 'NONAKTIF',
               style: TextStyle(
                 fontSize: 10,
                 fontWeight: FontWeight.bold,
@@ -96,8 +96,9 @@ class _TelemetrySectionState extends State<TelemetrySection> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                'Hanya event teknis non-sensitif yang dikirim: '
-                'beta_feedback_sent dan note_created.',
+                'SDK Firebase siap mencatat event teknis non-sensitif: '
+                'beta_feedback_sent dan note_created. Penerimaan di dashboard '
+                'belum diverifikasi.',
                 style: TextStyle(
                   fontSize: 12,
                   height: 1.4,

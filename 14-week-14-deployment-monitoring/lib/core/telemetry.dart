@@ -5,6 +5,8 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:flutter/foundation.dart';
 
+import '../firebase_options.dart';
+
 typedef TelemetryEventSender = Future<void> Function(
   String name,
   Map<String, Object> parameters,
@@ -19,16 +21,16 @@ typedef TelemetryErrorSender = Future<void> Function(
 
 /// Pembungkus tipis Firebase Analytics dan Crashlytics.
 ///
-/// Aplikasi tetap dapat berjalan tanpa project Firebase. Bila konfigurasi
-/// tidak tersedia, [initialize] menangkap kegagalan dan seluruh pengiriman
-/// telemetry menjadi no-op. Dengan begitu build beta tidak gagal hanya karena
-/// layanan monitoring belum disiapkan.
+/// Aplikasi tetap dapat berjalan bila inisialisasi Firebase gagal. Dalam kasus
+/// itu, [initialize] menangkap kegagalan dan pengiriman telemetry menjadi
+/// no-op, sehingga layanan monitoring tidak menjatuhkan aplikasi beta.
 class Telemetry {
   Telemetry._();
 
   static const _noteCreatedEvent = 'note_created';
   static const _betaFeedbackEvent = 'beta_feedback_sent';
-  static const _configuredStatus = 'Aktif — Firebase Analytics & Crashlytics';
+  static const _configuredStatus =
+      'SDK Firebase siap — dashboard Analytics belum diverifikasi';
   static const _unavailableStatus =
       'Tidak aktif — Firebase belum dikonfigurasi';
 
@@ -41,9 +43,9 @@ class Telemetry {
 
   static String get status => _status;
 
-  /// Opsi dibaca dari `--dart-define` supaya `google-services.json` tidak perlu
-  /// masuk repositori. Jalur Firebase resmi tetap dapat dipakai melalui
-  /// `flutterfire configure` saat project tersedia.
+  /// Opsi dari `--dart-define` dapat mengganti konfigurasi client publik
+  /// `firebase_options.dart` untuk build khusus. Build biasa memakai opsi
+  /// bawaan dan tidak membutuhkan `google-services.json`.
   static FirebaseOptions? _optionsFromDefines() {
     const apiKey = String.fromEnvironment('FIREBASE_API_KEY');
     const appId = String.fromEnvironment('FIREBASE_APP_ID');
@@ -73,7 +75,9 @@ class Telemetry {
     if (_active) return;
 
     try {
-      await Firebase.initializeApp(options: _optionsFromDefines())
+      final options =
+          _optionsFromDefines() ?? DefaultFirebaseOptions.currentPlatform;
+      await Firebase.initializeApp(options: options)
           .timeout(const Duration(seconds: 8));
       final analytics = FirebaseAnalytics.instance;
       final crashlytics = FirebaseCrashlytics.instance;

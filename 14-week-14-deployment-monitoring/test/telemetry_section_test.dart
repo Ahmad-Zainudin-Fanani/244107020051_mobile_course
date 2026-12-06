@@ -55,13 +55,13 @@ void main() {
     await tester.pumpWidget(_wrap());
     await tester.pumpAndSettle();
 
-    expect(find.text('AKTIF'), findsOneWidget);
+    expect(find.text('SDK SIAP'), findsOneWidget);
 
     await tester.tap(find.byKey(const Key('telemetry-beta-event')));
     await tester.pumpAndSettle();
 
     expect(events, ['beta_feedback_sent:settings']);
-    expect(find.text('Event beta_feedback_sent terkirim.'), findsOneWidget);
+    expect(find.text('Event beta_feedback_sent diproses SDK.'), findsOneWidget);
 
     await tester.tap(find.byKey(const Key('telemetry-test-error')));
     await tester.pumpAndSettle();

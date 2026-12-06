@@ -234,3 +234,40 @@ jobs:
             13-week-13-ci-cd-automation/build/app/outputs/bundle/release/app-release.aab
           if-no-files-found: error
           retention-days: 7
+
+      - name: Week 14 - install SQLite for FFI tests
+        run: sudo apt-get update && sudo apt-get install -y libsqlite3-dev
+
+      - name: Week 14 - install dependencies
+        working-directory: 14-week-14-deployment-monitoring
+        run: flutter pub get
+
+      - name: Week 14 - formatting check
+        working-directory: 14-week-14-deployment-monitoring
+        run: dart format --set-exit-if-changed .
+
+      - name: Week 14 - static analysis
+        working-directory: 14-week-14-deployment-monitoring
+        run: flutter analyze --fatal-infos
+
+      - name: Week 14 - unit and widget tests
+        working-directory: 14-week-14-deployment-monitoring
+        run: flutter test
+
+      - name: Week 14 - build release APK
+        working-directory: 14-week-14-deployment-monitoring
+        run: flutter build apk --release
+
+      - name: Week 14 - build release AAB
+        working-directory: 14-week-14-deployment-monitoring
+        run: flutter build appbundle --release
+
+      - name: Week 14 - upload Android builds
+        uses: actions/upload-artifact@v4
+        with:
+          name: minggu-14-android-builds
+          path: |
+            14-week-14-deployment-monitoring/build/app/outputs/flutter-apk/app-release.apk
+            14-week-14-deployment-monitoring/build/app/outputs/bundle/release/app-release.aab
+          if-no-files-found: error
+          retention-days: 7

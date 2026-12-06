@@ -16,8 +16,8 @@
 
 # Scaffolding platform tidak disimpan; buat ulang dengan `flutter create .`.
 0[1-9]-*/android/
-1[0-2]-*/android/
-1[4-9]-*/android/
+1[0-3]-*/android/
+1[5-9]-*/android/
 **/ios/
 **/linux/
 **/macos/
@@ -29,3 +29,4 @@
 **/local.properties
 **/GeneratedPluginRegistrant.*
 !13-week-13-ci-cd-automation/.metadata
+!14-week-14-deployment-monitoring/.metadata

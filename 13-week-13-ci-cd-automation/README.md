@@ -1,11 +1,11 @@
 # Laporan Praktikum Minggu 13: CI/CD & Automation
 
-**Nama:** Ahmad Zainudin Fanani  
-**NIM:** 244107020051  
-**Mata Kuliah:** Pemrograman Mobile  
-**Basis Proyek:** `week5_offline_notes` — aplikasi Minggu 12  
-**Tautan Repositori:** [244107020051_mobile_course](https://github.com/Ahmad-Zainudin-Fanani/244107020051_mobile_course)  
-**Versi kandidat:** `1.2.0+13`  
+**Nama:** Ahmad Zainudin Fanani<br>
+**NIM:** 244107020051<br>
+**Mata Kuliah:** Pemrograman Mobile<br>
+**Basis Proyek:** `week5_offline_notes` — aplikasi Minggu 12<br>
+**Tautan Repositori:** [244107020051_mobile_course](https://github.com/Ahmad-Zainudin-Fanani/244107020051_mobile_course)<br>
+**Versi kandidat:** `1.2.0+13`
 **Workflow:** [`../.github/workflows/ci.yml`](../.github/workflows/ci.yml)
 
 ## Tujuan

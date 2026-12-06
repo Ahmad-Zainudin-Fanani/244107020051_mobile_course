@@ -1,6 +1,6 @@
 # Ringkasan Portofolio Pemrograman Mobile
 
-**Mahasiswa:** Ahmad Zainudin Fanani — **NIM:** 244107020051  
+**Mahasiswa:** Ahmad Zainudin Fanani — **NIM:** 244107020051<br>
 **Basis aplikasi utama:** `week5_offline_notes`, aplikasi catatan offline-first.
 
 ## Perjalanan Minggu 1–13

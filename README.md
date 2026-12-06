@@ -83,12 +83,5 @@ minggu 1–13](notes/reflections/week-01-13.md), dan [jurnal minggu
 
 Referensi mingguan: [catatan sumber Minggu 13](notes/resources/week-13.md).
 
-## Ringkasan Verifikasi
-
-| Minggu | `flutter test` | Cakupan | Build |
-|:---:|---:|---:|---|
-| 12 | 84 test | 87,9% seluruh `lib/` | Aplikasi diuji lewat integration test di perangkat |
-| 13 | 85 test | Tidak diukur pada minggu ini | APK dan AAB release berhasil dibangun lokal; artefak CI menunggu PR/run |
-
-Minggu 13 belum memiliki hasil CI GitHub jarak jauh; build lokal memakai debug
-signing dan tidak menyatakan rilis Play Store.
+Status CI Minggu 13: run GitHub jarak jauh menunggu PR; build lokal memakai
+debug signing dan tidak menyatakan rilis Play Store.

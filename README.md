@@ -26,7 +26,8 @@ Portfolio ini berisi rangkuman materi serta tugas yang dikerjakan selama proses 
 | 10 | AI Feature Integration (Chat Asisten Gemini + Secure API Key) | Selesai | [Lihat Materi dan Tugas](./10-week-10-ai-feature-integration) |
 | 11 | Optimasi Performa (Profiling, Rebuild, dan Query) | Selesai | [Lihat Materi dan Tugas](./11-week-11-performance-optimization) |
 | 12 | Pengujian dan Jaminan Kualitas (Unit, Widget, Integration Test) | Selesai | [Lihat Materi dan Tugas](./12-week-12-testing-quality-assurance) |
-| 13-16 | Materi dan proyek lanjutan | Belum dikerjakan | - |
+| 13 | CI/CD & Automation | Dikerjakan | [Lihat Materi dan Tugas](./13-week-13-ci-cd-automation) |
+| 14-16 | Materi dan proyek lanjutan | Belum dikerjakan | - |
 
 ## Struktur Setiap Folder Minggu
 
@@ -37,7 +38,7 @@ XX-week-XX-nama-materi/
 ├── README.md            # laporan tiap minggu
 ├── lib/                 # kode aplikasi Flutter
 ├── test/                # unit dan widget test
-├── docs/                # dokumen pendukung (minggu 8-12)
+├── docs/                # dokumen pendukung sesuai kebutuhan minggu
 ├── screenshots/         # tangkapan layar dan bukti verifikasi
 ├── pubspec.yaml         # dependensi
 ├── pubspec.lock
@@ -47,15 +48,47 @@ XX-week-XX-nama-materi/
 Minggu 11 dan 12 menambah `integration_test/`, `test_driver/`, dan `tool/`
 untuk pengujian di perangkat serta skrip bantu. Minggu 12 juga menyimpan
 `coverage/` berisi `lcov.info` hasil `flutter test --coverage`.
+Minggu 13 menambahkan pipeline untuk format, analyze, test, build APK/AAB,
+serta mengunggah artefak build selama 7 hari.
 
 `pubspec.yaml`, `pubspec.lock`, dan `analysis_options.yaml` sengaja dipertahankan
 walau tidak digambar pada pohon modul, supaya `flutter analyze` dan `flutter test`
 bisa dijalankan langsung dari folder minggu dan hasilnya dapat diverifikasi.
 
 Folder platform (`android/`, `ios/`, `linux/`, `macos/`, `windows/`, `web/`)
-tidak disimpan karena hanya boilerplate; folder itu bisa dibuat ulang kapan saja
-dengan `flutter create .` di folder minggu terkait. Workflow
+umumnya tidak disimpan karena hanya boilerplate; folder itu bisa dibuat ulang
+kapan saja dengan `flutter create .` di folder minggu terkait. Minggu 13
+menyimpan scaffolding Android agar CI dapat membangun APK/AAB secara mandiri.
+Workflow
 [`.github/workflows/ci.yml`](.github/workflows/ci.yml) menjalankan
-`flutter analyze` dan `flutter test` untuk **semua minggu 1-12** dari folder
-minggu masing-masing. Pemeriksaan format (`dart format`) hanya berlaku untuk
-minggu 8-12 karena kode minggu 1-7 masih memakai gaya formatter lama.
+`flutter analyze` dan `flutter test` untuk **semua minggu 1-13** dari folder
+minggu masing-masing. Pemeriksaan format (`dart format`) berlaku untuk minggu
+8-13 karena kode minggu 1-7 masih memakai gaya formatter lama. Minggu 13 juga
+membangun APK dan AAB lalu menyimpannya sebagai artefak Actions selama 7 hari.
+
+### Ringkasan test dan cakupan terbaru
+
+| Minggu | Test otomatis | Cakupan `lib/` | Catatan |
+|:---:|---:|---:|---|
+| 12 | 84 | 87,9% | Unit, widget, dan integration test perangkat; detail di README Minggu 12. |
+| 13 | 85 | Tidak diukur | Unit/widget; APK dan AAB berhasil dibuat lokal, run CI menunggu PR. |
+
+Minggu 13 tidak menghitung cakupan karena target codelab minggu ini adalah
+otomasi pipeline dan artefak build, bukan pengukuran coverage. Build lokal
+Minggu 13 memakai debug signing, bukan rilis produksi.
+
+Laporan menyeluruh: [ringkasan portofolio](portfolio-summary.md), [refleksi
+minggu 1–13](notes/reflections/week-01-13.md), dan [jurnal minggu
+13](notes/learning-journal/week-13.md).
+
+Referensi mingguan: [catatan sumber Minggu 13](notes/resources/week-13.md).
+
+## Ringkasan Verifikasi
+
+| Minggu | `flutter test` | Cakupan | Build |
+|:---:|---:|---:|---|
+| 12 | 84 test | 87,9% seluruh `lib/` | Aplikasi diuji lewat integration test di perangkat |
+| 13 | 85 test | Tidak diukur pada minggu ini | APK dan AAB release berhasil dibangun lokal; artefak CI menunggu PR/run |
+
+Minggu 13 belum memiliki hasil CI GitHub jarak jauh; build lokal memakai debug
+signing dan tidak menyatakan rilis Play Store.
